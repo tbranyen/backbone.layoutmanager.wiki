@@ -6,3 +6,4 @@ Depends on Underscore, Backbone, and jQuery. You can swap out the dependencies w
 
 * [[Installation]]
 * [[Running examples]]
+* [[Tutorials, Screencasts, & Examples|Other examples]]
