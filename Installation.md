@@ -2,7 +2,7 @@
 
 ## Node.js ##
 
-To install in Node.js, make sure you have [Node.js](http://nodejs.org) the version should be at least **0.6**, but you should probably use **0.8** to ensure fewer potential incompatibilities.
+Make sure you have [Node.js](http://nodejs.org) installed, the version should be at least **0.6**, but you should probably use **0.8** to ensure fewer potential incompatibilities.
 
 Run the following command to install:
 
@@ -69,7 +69,7 @@ If you are using a different AMD loader, perhaps the [use.js](https://github.com
 
 If you are even more adventurous you may want to try a package manager like [JamJS](http://jamjs.org).  This is an excellent way to manage dependencies using the aforementioned Asynchronous Module Definition pattern.
 
-To install, simply configure a JamJS environment and using the NPM tool run:
+To install, simply configure a JamJS environment and using the `jam` tool from NPM, run:
 
 ``` bash
 jam install backbone.layoutmanager
@@ -81,7 +81,7 @@ This will install the package and configure the dependencies for you.
 
 If JamJS doesn't float your boat, you may want to consider [Twitter's Bower](http://twitter.github.com/bower) package manager.
 
-Installing is very similar to JamJS, get the Bower environment set up and then using the tool run:
+Installing is very similar to JamJS, get the Bower environment set up and then using the tool, run:
 
 ``` bash
 bower install layoutmanager
