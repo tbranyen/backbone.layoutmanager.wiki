@@ -1,6 +1,6 @@
-**LayoutManager** provides a logical structure for assembling layouts with Backbone Views. Designed to be adaptive and configurable for painless integration. Well tested, with over 150 assertions and 100% code coverage!
+**LayoutManager** provides a logical foundation for assembling layouts and views within Backbone. Designed to be adaptive and configurable for painless integration. Well tested, with full code coverage, in both the browser and Node.js environments.
 
-Tested with Underscore & Lo-Dash, Backbone and jQuery. You can swap out jQuery with a custom configuration or substitute Underscore with Lo-Dash.
+Depends on Underscore, Backbone, and jQuery. You can swap out the dependencies with a custom configuration.
 
 ## Getting started
 
