@@ -10,14 +10,23 @@ Depends on Underscore, Backbone, and jQuery. You can swap out the dependencies w
 
 ## Usage ##
 
+* [[Overview]]
 * [[Configuration]]
-* [[Creating a Layout]]
+* [[Layouts]]
+* [[Nested views]]
+* [[Templates]]
 * [[Rendering]]
+* [[Node.js]]
 
 ## API reference ##
 
 * [[Methods]]
 * [[Events]]
+
+## Migration guides ##
+
+* [[From 0.7 to 0.8]]
+* [[From 0.6 to 0.7]]
 
 ## How to contribute ##
 
