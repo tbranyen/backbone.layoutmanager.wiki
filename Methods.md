@@ -1,4 +1,4 @@
-These methods pertain to `Backbone.Layout` and all managed `Backbone.View` instances (see `setupView`).
+These methods pertain to Backbone.Layout and all managed Backbone.View instances (see `setupView`).
 
 ``` javascript
 // Class methods only exist on Layout.
@@ -12,7 +12,7 @@ Backbone.View.configure({ el: false });
 
 #### `constructor([options])` ####
 
-This method contains the logic that allows `Backbone.Layout` to be automatically managed by **LayoutManager**.  When you initialize a new Layout, the constructor will call `setupView` to manage and then call the default `Backbone.View` constructor.
+This method contains the logic that allows Backbone.Layout to be automatically managed by **LayoutManager**.  When you initialize a new Layout, the constructor will call `setupView` to manage and then call the default Backbone.View constructor.
 
 ``` javascript
 // Create a new Backbone.Layout, this calls the constructor automatically.s
@@ -93,7 +93,9 @@ var nestedUserViews = myLayout.getViews(".users").value();
 
 #### `setViews` ####
 
-#### `remove` ####
+#### `remove()` ####
+
+This method will call `cleanViews` and will internally remove the parent association (allowing garbage collection).  After calling those methods it will call the default Backbone.View `remove` method.
 
 #### `render` ####
 
@@ -158,7 +160,7 @@ new Backbone.View({ manage: true });
 
 #### `setupView(views, [options])` ####
 
-Accepts a single View or an array of Views and optionally an `options` object.  These options are the same that you would pass when creating a new View.  This method will modify a `Backbone.View` to work with LayoutManager.  This is a manual method to do it instead of passing `manage: true` to `configure`.
+Accepts a single View or an array of Views and optionally an `options` object.  These options are the same that you would pass when creating a new View.  This method will modify a `Backbone.View` to work with **LayoutManager**.  This is a manual method to do it instead of passing `manage: true` to `configure`.
 
 ``` javascript
 // Create a normal View.
