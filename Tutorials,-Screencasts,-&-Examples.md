@@ -1,6 +1,11 @@
+### Tutorials ###
+
+* [Integrating with Backbone Boilerplate with Handlebars](https://github.com/tbranyen/boilerplate-handlebars-layoutmanager)
+
+### Screencasts ###
+
 * [Initial Screencast](http://vimeo.com/32765088)
 * [Node.js Support Screencast](https://vimeo.com/46033641)
-* [Integrating with Backbone Boilerplate with Handlebars](https://github.com/tbranyen/boilerplate-handlebars-layoutmanager)
 
 ### Open source applications ###
 
