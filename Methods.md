@@ -1,12 +1,87 @@
+These methods pertain to `Backbone.Layout` and all managed `Backbone.View` instances (see `setupView`).
+
+``` javascript
+// Class methods only exist on Layout.
+Backbone.Layout.configure({ el: false });
+
+// You cannot do this.
+Backbone.View.configure({ el: false });
+```
+
 ## Instance ##
 
 #### `constructor([options])` ####
 
-#### `getAllOptions` ####
+This method contains the logic that allows `Backbone.Layout` to be automatically managed by **LayoutManager**.  When you initialize a new Layout, the constructor will call `setupView` to manage and then call the default `Backbone.View` constructor.
 
-#### `getView` ####
+``` javascript
+// Create a new Backbone.Layout, this calls the constructor automatically.s
+var myLayout = new Backbone.Layout();
 
-#### `getViews` ####
+// Optionally with options.
+var myLayout = new Backbone.Layout({ template: "someTemplate" });
+```
+
+#### `getAllOptions()` ####
+
+This method is a convenience function that attempts to merge all places that options can end up on into a single location.  For instance if you add an option during definition, the options end up on the instance.  If you define options during invocation, they end up in the instance `options` object.
+
+``` javascript
+var options = myLayout.getAllOptions();
+
+// Get the template property no matter where it was set on myLayout.
+options.template;
+```
+
+#### `getView([fn])` ####
+
+This method will get a nested View from a Layout.  You have several ways of filtering the nested Views to get the exact View you are looking for.
+
+##### Function #####
+
+If you wish to do a complicated lookup for the View, you can pass a filter function.
+
+``` javascript
+// This will search through all nested Views and return the first with an active class.
+var activeView = myLayout.getView(function(nestedView) {
+  // Find the first item that matches the condition.
+  if (nestedView.$el.is(".active")) {
+    return nestedView;
+  }
+});
+```
+
+##### String #####
+
+If you are just looking for the View that matches a selector you can pass the string selector instead.
+
+``` javascript
+// Find the nested View set into the sidebar class.
+myLayout.getView(".sidebar");
+```
+
+##### Object #####
+
+If you are looking for a View, but only know a specific property on it, you can pass an object that contains the key and value to make a match.  This is most commonly used when you have a model and want to find the View that has rendered that model so you can do something to it.
+
+``` javascript
+// Remove the View that rendered someModel.
+myLayout.getView({ model: someModel }).remove();
+```
+
+#### `getViews([fn])` ####
+
+Internally `getView` calls this method and then only returns the first result.  This method will always return a wrapped underscore array even if only a single View is found.  It is wrapped so you can chain off it with underscore array methods.
+
+``` javascript
+// Remove all nested Views in the users class.
+myLayout.getViews(".users").each(function(nestedView) {
+  nestedView.remove();
+});
+
+// If you want a JavaScript array, call value().
+var nestedUserViews = myLayout.getViews(".users").value();
+```
 
 #### `insertView` ####
 
@@ -78,13 +153,12 @@ Backbone.View.extend({
 new Backbone.View({ manage: true });
 ```
 
-If `manage` is set to `true`, **LayoutManager** will take over and manage all new View instances.
+* `manage` is set to `true`, **LayoutManager** will take over and manage all new View instances.
+* `el` is set to `false`. **LayoutManager** will automatically call `setElement` on the children inside of all newly created View's, unless you provide a value to `el` on a specific View.
 
-If `el` is set to `false`. **LayoutManager** will automatically call `setElement` on the children inside of all newly created View's.  This is true, unless you provide a value to `el` on a specific View.
+#### `setupView(views, [options])` ####
 
-#### `setupView(views, options)` ####
-
-Accepts a single View or an array of Views.  This method will modify a `Backbone.View` to work with LayoutManager.  This is a manual method to do it instead of passing `manage: true` to `configure`.
+Accepts a single View or an array of Views and optionally an `options` object.  These options are the same that you would pass when creating a new View.  This method will modify a `Backbone.View` to work with LayoutManager.  This is a manual method to do it instead of passing `manage: true` to `configure`.
 
 ``` javascript
 // Create a normal View.
