@@ -87,7 +87,9 @@ var nestedUserViews = myLayout.getViews(".users").value();
 
 #### `insertViews` ####
 
-#### `removeView` ####
+#### `removeView([fn])` ####
+
+This method accepts the same arguments you can pass to `getView`.  Internally it passes that value to `getViews`.  It then iterates over the Views found and internally does the equivalent to `remove`, except it will not call the original Backbone.View `remove`.
 
 #### `setView` ####
 
@@ -97,7 +99,28 @@ var nestedUserViews = myLayout.getViews(".users").value();
 
 This method will call `cleanViews` and will internally remove the parent association (allowing garbage collection).  After calling those methods it will call the default Backbone.View `remove` method.
 
-#### `render` ####
+#### `render()` ####
+
+Unlike the traditional Backbone View where you must provide your own custom render method, **LayoutManager** provides this for you.  You can configure the rendering process by providing a custom `render` method.  This is explained in the [[Configuration]] documentation.
+
+The return value of a `render` call is a deferred.  You can get at the original View, by accessing the `view` property on that deferred object.  The context of all resolved functions is the View itself.
+
+``` javascript
+// Wait until myLayout has finished rendering internally before
+// attaching to the page.
+myLayout.render().done(function() {
+  this.$el.appendTo("body");
+});
+
+// Render and then append to the page, if render is async 
+// (fetching templates/async rendering) it will append into 
+// the page first.
+myLayout.render();
+myLayout.$el.appendTo("body");
+
+// Do the above in one line.
+myLayout.render().view.$el.appendTo("body");
+```
 
 ## Class ##
 
