@@ -12,9 +12,11 @@ Backbone.View.configure({ el: false });
 
 Use these methods on an instance of Backbone.Layout or managed Backbone.View.
 
-__Quick access:__ `constructor` `getAllOptions` `getView` `getViews` `insertView` `insertViews` `removeView` `setView` `setViews` `remove` `render`
+__Quick access:__ [`constructor`](#constructor) [`getAllOptions`](#getAllOptions) [`getView`](#getView) [`getViews`](#getViews) [`insertView`](#insertView) [`insertViews`](#insertViews) [`remove`](#remove) [`removeView`](#removeView) [`render`](#render) [`setView`](#setView) [`setViews`](#setViews)
 
-#### `constructor([options])` ####
+#### <a name="constructor">`constructor([options])`</a> ####
+
+Accepts an optional options object to be passed to `setupView` and the Backbone.View `constructor`.
 
 This method contains the logic that allows Backbone.Layout to be automatically managed by **LayoutManager**.  When you initialize a new Layout, the constructor will call `setupView` to manage and then call the default Backbone.View constructor.
 
@@ -26,7 +28,9 @@ var myLayout = new Backbone.Layout();
 var myLayout = new Backbone.Layout({ template: "someTemplate" });
 ```
 
-#### `getAllOptions()` ####
+#### <a name="getAllOptions">`getAllOptions()`</a> ####
+
+Accepts no arguments.
 
 This method is a convenience function that attempts to merge all places that options can end up on into a single location.  For instance if you add an option during definition, the options end up on the instance.  If you define options during invocation, they end up in the instance `options` object.
 
@@ -37,9 +41,11 @@ var options = myLayout.getAllOptions();
 options.template;
 ```
 
-#### `getView([fn])` ####
+#### <a name="getView">`getView([fn])`</a> ####
 
-This method will get a nested View from a Layout.  You have several ways of filtering the nested Views to get the exact View you are looking for.
+Accepts a variety of arguments, documented below.
+
+This method will get a nested View from a Layout.  You have several ways of filtering the nested Views to get the exact View you are looking for.  Internally calls `getViews` and returns the first result.
 
 ##### Function #####
 
@@ -73,9 +79,11 @@ If you are looking for a View, but only know a specific property on it, you can 
 myLayout.getView({ model: someModel }).remove();
 ```
 
-#### `getViews([fn])` ####
+#### <a name="getViews">`getViews([fn])`</a> ####
 
-Internally `getView` calls this method and then only returns the first result.  This method will always return a wrapped underscore array even if only a single View is found.  It is wrapped so you can chain off it with underscore array methods.
+Accepts the same arguments as `getView`.
+
+This method will always return a wrapped underscore array even if only a single View is found.  It is wrapped so you can chain off it with underscore array methods.
 
 ``` javascript
 // Remove all nested Views in the users class.
@@ -87,23 +95,53 @@ myLayout.getViews(".users").each(function(nestedView) {
 var nestedUserViews = myLayout.getViews(".users").value();
 ```
 
-#### `insertView` ####
+#### <a name="insertView([selector], view)">`insertView`</a> ####
 
-#### `insertViews` ####
+Accepts an optional selector and a required View.
 
-#### `removeView([fn])` ####
+This is a shortcut method that wraps `setView` and passes the `insert` argument as `true`.
 
-This method accepts the same arguments you can pass to `getView`.  Internally it passes that value to `getViews`.  It then iterates over the Views found and internally does the equivalent to `remove`, except it will not call the original Backbone.View `remove`.
+``` javascript
+// Insert the FooterView into the footer element.
+myLayout.insertView("footer", new FooterView());
 
-#### `setView` ####
+// Lets say FooterView *is* the footer element, you can simply insert into the parent.
+myLayout.insertView(new FooterView({ tagName: "footer" }));
+```
 
-#### `setViews` ####
+#### <a name="insertViews(views)">`insertViews`</a> ####
 
-#### `remove()` ####
+Accepts either an array of Views or an object with a selector: view(s) mapping.
+
+If you pass an array of Views these will be automatically appended into the parent.  If you pass an object all single Views will be automatically converted to insert mode.
+
+``` javascript
+// These Views will be appended per the insert configuration method.
+myLayout.insertViews([new HeaderView(), new ContentView(), new FooterView()]);
+
+// If you wanted to append them into specific regions, use an object.
+myLayout.insertViews({
+  // Single Views are automatically converted to arrays.
+  "header": new HeaderView(),
+  
+  // So this isn't required here, it's useful for multiple Views though.
+  "section": [new ContentView()],
+  
+  "footer": new FooterView()
+});
+```
+
+#### <a name="remove">`remove()`</a> ####
 
 This method will call `cleanViews` and will internally remove the parent association (allowing garbage collection).  After calling those methods it will call the default Backbone.View `remove` method.
 
-#### `render()` ####
+#### <a name="removeView">`removeView([fn])`</a> ####
+
+Accepts the same arguments as `getView`.
+
+Internally it passes that value to `getViews`.  It then iterates over the Views found and internally does the equivalent to `remove`, except it will not call the original Backbone.View `remove`.
+
+#### <a name="render">`render()`</a> ####
 
 Unlike the traditional Backbone View where you must provide your own custom render method, **LayoutManager** provides this for you.  You can configure the rendering process by providing a custom `render` method.  This is explained in the [[Configuration]] documentation.
 
@@ -126,11 +164,55 @@ myLayout.$el.appendTo("body");
 myLayout.render().view.$el.appendTo("body");
 ```
 
+#### <a name="setView([name], view, [insert])">`setView`</a> ####
+
+Accepts an optional selector name, a required View, and an optional insert boolean flag.
+
+If you insert a View it will start being tracked and be available through the `getView(s)` methods.  You can remove it with `removeView`.  If you replace a selector region with a new View, it will automatically clean up the previous View.
+
+The `name` argument is a selector or any value that can be used by the `partial` configuration method.  By default this is a CSS query selector.  If you omit this value, it is assumed you want to use the entire parent and not a specific region of it.
+
+The `view` is either a Backbone.Layout or a managed Backbone.View.  If you pass anything other than this, you will see an exception thrown saying: "Please set `View#manage` property with selector '?' to `true`".  This indicates you passed either a valid Backbone.View that isn't managed or you passed a completely wrong kind of object.
+
+The `insert` property determines if the View is replacing all the content within the selector region or simp lying appending into it.  There is an `insert` configuration method you can override to change this behavior.
+
+``` javascript
+// Using all three arguments to insert a NavLinkView into the sidebar.
+myLayout.setView(".sidebar", new NavLinkView(), true);
+
+// Appending into the parent.
+myLayout.setView(new FooterView(), true);
+
+// Replacing the header with a new View.
+myLayout.setView("header", new HeaderView());
+```
+
+#### <a name="setViews">`setViews(views)`</a> ####
+
+Accepts an object that contains a selector: views mapping.
+
+This is a very useful way of setting multiple nested Views on a parent View.  If the value in the mapping is an array those Views will be inserted using `insertView`, otherwise `setView` is used.
+
+Lets say you need to set the contents of a header, a few links inside a sidebar, and a footer.
+
+``` javascript
+myLayout.setViews({
+  // This header will be directly set.
+  "header": new HeaderView(),
+  
+  // These will be appended.
+  ".sidebar": [new NavItemView(), new NavItemView(), new NavItemView()],
+  
+  // Don't want to use the element generated by Backbone for this one.
+  "footer": new FooterView({ el: false })
+});
+```
+
 ## Class ##
 
 Use these methods, when you are augmenting **LayoutManager** or an arbitrary View.
 
-__Quick access:__ [`cache`](#cache) `cleanViews` `configure` `setupView`
+__Quick access:__ [`cache`](#cache) [`cleanViews`](#cleanViews) [`configure`](#configure) [`setupView`](#setupView)
 
 #### <a name="cache">`cache(path, [contents])`</a> ####
 
@@ -149,7 +231,7 @@ Backbone.Layout.extend({
 });
 ```
 
-#### `cleanViews(views)` ####
+#### <a name="cleanViews">`cleanViews(views)`</a> ####
 
 Accepts a single View or an array of Views.  Will loop through every View passed and...
 
@@ -168,7 +250,7 @@ Backbone.Layout.cleanViews(existingView);
 Backbone.Layout.cleanViews([existingView1, existingView2]);
 ```
 
-#### `configure(options)` ####
+#### <a name="configure">`configure(options)`</a> ####
 
 This method accepts an `options` object that will apply to all View's managed by **LayoutManager**.  Two properties in the options object are special: `manage` and `el`.
 
@@ -187,7 +269,7 @@ new Backbone.View({ manage: true });
 * `manage` is set to `true`, **LayoutManager** will take over and manage all new View instances.
 * `el` is set to `false`. **LayoutManager** will automatically call `setElement` on the children inside of all newly created View's, unless you provide a value to `el` on a specific View.
 
-#### `setupView(views, [options])` ####
+#### <a name="setupView">`setupView(views, [options])`</a> ####
 
 Accepts a single View or an array of Views and optionally an `options` object.  These options are the same that you would pass when creating a new View.  This method will modify a `Backbone.View` to work with **LayoutManager**.  This is a manual method to do it instead of passing `manage: true` to `configure`.
 
