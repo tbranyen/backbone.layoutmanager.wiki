@@ -1,10 +1,10 @@
-**LayoutManager** can be run in both browser environments and inside of Node.js environments.  There is a single canonical method of installing server side with NPM, but multiple ways of loading inside of the browser.
+**LayoutManager** can be run in both browser and Node.js environments.  There is a single canonical method of installing server side with NPM and multiple ways of loading inside of the browser.
 
 ## Node.js ##
 
-Make sure you have [Node.js](http://nodejs.org) installed, the version should be at least **0.6**, but you should probably use **0.8** to ensure fewer potential incompatibilities.
+Ensure you have [Node.js](http://nodejs.org) installed.  The version should be at least **0.6**, but you should probably use **0.8** to ensure fewer potential incompatibilities.
 
-Run the following command to install:
+Open a terminal in your project directory and install with:
 
 ``` bash
 npm install backbone.layoutmanager
@@ -18,7 +18,7 @@ Since there is not a single agreed upon method of loading JavaScript inside of a
 
 ### Basic script inclusion ###
 
-If you wish to just get **LayoutManager** on the page working to mess around with, you need at the minimum **Backbone**, **Underscore**, and **jQuery**.  Your HTML should look something like this:
+If you wish to just get **LayoutManager** on the page, you need at the minimum **Backbone**, **Underscore**, and **jQuery**.  Your HTML should look something like this:
 
 ``` html
 <!-- Dependencies. -->
@@ -32,7 +32,7 @@ If you wish to just get **LayoutManager** on the page working to mess around wit
 
 ### Asynchronous Module Definition (AMD) ###
 
-If you are more adventurous you may want to use a dependency manager like RequireJS.  Getting **LayoutManager** to work correctly here is a breeze.
+If you are more adventurous you may want to use a dependency manager like RequireJS.
 
 Make sure your configuration looks very similar to this:
 
@@ -81,7 +81,7 @@ This will install the package and configure the dependencies for you.
 
 If JamJS doesn't float your boat, you may want to consider [Twitter's Bower](http://twitter.github.com/bower) package manager.
 
-Installing is very similar to JamJS, get the Bower environment set up and then using the tool, run:
+Installing is similar to JamJS, configure the Bower environment and using the `bower` tool from NPM, run:
 
 ``` bash
 bower install layoutmanager

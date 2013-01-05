@@ -2,8 +2,25 @@
 
 Depends on Underscore, Backbone, and jQuery. You can swap out the dependencies with a custom configuration.
 
-## Getting started
+## Getting started ##
 
 * [[Installation]]
 * [[Running examples]]
 * [[Tutorials, Screencasts, & Examples|Other examples]]
+* [[Running Unit Tests]]
+
+## Usage ##
+
+* [[Configuration]]
+* [[Creating a Layout]]
+* [[Rendering]]
+
+## Reference ##
+
+* [[Methods]]
+* [[Events]]
+
+## How to contribute ##
+
+* [[Guide]]
+* [[Running unit tests]]
