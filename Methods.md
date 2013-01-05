@@ -10,6 +10,10 @@ Backbone.View.configure({ el: false });
 
 ## Instance ##
 
+Use these methods on an instance of Backbone.Layout or managed Backbone.View.
+
+__Quick access:__ `constructor` `getAllOptions` `getView` `getViews` `insertView` `insertViews` `removeView` `setView` `setViews` `remove` `render`
+
 #### `constructor([options])` ####
 
 This method contains the logic that allows Backbone.Layout to be automatically managed by **LayoutManager**.  When you initialize a new Layout, the constructor will call `setupView` to manage and then call the default Backbone.View constructor.
@@ -126,7 +130,9 @@ myLayout.render().view.$el.appendTo("body");
 
 Use these methods, when you are augmenting **LayoutManager** or an arbitrary View.
 
-#### `cache(path, [contents])` ####
+__Quick access:__ [`cache`](#cache) `cleanViews` `configure` `setupView`
+
+#### <a name="cache">`cache(path, [contents])`</a> ####
 
 A hybrid getter/setter method.  If you provide only a `path` string it will act as a getter.  If you provide both a string `path` and template `contents` (any defined type) it will cache them internally.  This is one way to inject templates into **LayoutManager** dynamically.
 
