@@ -15,7 +15,7 @@ Depends on Underscore, Backbone, and jQuery. You can swap out the dependencies w
 * [[Creating a Layout]]
 * [[Rendering]]
 
-## Reference ##
+## API reference ##
 
 * [[Methods]]
 * [[Events]]
