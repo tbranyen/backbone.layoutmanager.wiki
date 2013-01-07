@@ -16,7 +16,17 @@ This is a good way to ensure **LayoutManager** works in a specific browser.  Sim
 
 This is significantly more useful when bug and feature testing since you can automate and have them run whenever you make a change.  This is also the only way to test the Node.js tests.
 
-First install [Grunt](http://gruntjs.com/).  Then open a terminal and navigate to the project directory and run:
+1. Install [Node.js](http://nodejs.org/).
+2. Using NPM, install [Grunt](http://gruntjs.com/).
+3. Navigate into the project directory.
+
+You'll need to install the project's development dependencies, you can do this by running:
+
+``` bash
+npm install
+```
+
+Finally, you can lint, run headless browser tests, and run the Node.js tests by executing the following command:
 
 ``` bash
 grunt
