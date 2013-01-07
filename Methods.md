@@ -8,7 +8,7 @@ Backbone.Layout.configure({ el: false });
 Backbone.View.configure({ el: false });
 ```
 
-## Instance ##
+### Instance ###
 
 Use these methods on an instance of Backbone.Layout or managed Backbone.View.
 
@@ -208,7 +208,7 @@ myLayout.setViews({
 });
 ```
 
-## Class ##
+### Class ###
 
 Use these methods, when you are augmenting **LayoutManager** or an arbitrary View.
 
