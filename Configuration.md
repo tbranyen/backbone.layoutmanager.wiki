@@ -28,10 +28,11 @@ Views (managed by **LayoutManager**).
 There are several predefined defaults that you may wish to change depending on
 your setup.
 
-__Quick access__: `prefix` `deferred` `fetch` `partial` `html` `insert` `when`
-`render` `contains` 
+__Quick access__: [`prefix`](#prefix) [`deferred`](#deferred) [`fetch`](#fetch)
+[`partial`](#partial) [`html`](#html) [`insert`](#insert) [`when`](#when)
+[`render`](#render) [`contains`](#contains)
 
-#### Prefix ####
+#### <a name="prefix">`prefix`</a> ####
 
 A string value that will be prefixed to the `template` property of all
 managed Views when `fetch` is called.
@@ -40,7 +41,7 @@ managed Views when `fetch` is called.
 prefix: ""
 ```
 
-* __Deferred__:
+#### <a name="deferred">`deferred`</a> ####
 Uses jQuery deferreds for internal operation, this may be overridden to use
 a different Promises/A compliant deferred.
 
@@ -50,7 +51,7 @@ deferred: function() {
 }
 ```
 
-* __Fetch__:
+#### <a name="fetch">`fetch(path)`</a> ####
 Uses jQuery to find a selector and returns its `innerHTML` content as a string
 or template function (either works).
 
@@ -60,7 +61,7 @@ fetch: function(path) {
 }
 ```
 
-* __Partial__: 
+#### <a name="partial">`partial(root, name, $el, [insert])`</a> ####
 Uses jQuery to find the View's location and inserts the rendered
 element there.  The append property determines if the View should
 append, defaults to replace via innerHTML.
@@ -83,7 +84,7 @@ partial: function(root, name, el, append) {
 }
 ```
 
-* __HTML__:
+#### <a name="html">`html($root, content)`</a> ####
 Override this with a custom HTML method, passed a root element and an
 element to replace the innerHTML with.
 
@@ -93,7 +94,7 @@ html: function(root, el) {
 }
 ```
 
-* __Append__:
+#### <a name="insert">`insert($root, $el)`</a> ####
 Very similar to HTML except this one will appendChild.
 
 ``` javascript
@@ -102,16 +103,7 @@ append: function(root, el) {
 }
 ```
 
-* __Detach__:
-Remove an element from the DOM, but maintain events.
-
-``` javascript
-detach: function(el) {
-  $(el).detach();
-}
-```
-
-* __When__:
+#### <a name="when">`when(promises)`</a> ####
 This function will trigger callbacks based on the success/failure of one or
 more deferred objects.
 
@@ -121,7 +113,7 @@ when: function(promises) {
 }
 ```
 
-* __Render__:
+#### <a name="render">`render(template, context)`</a> ####
 Renders a template with the `Function` or `String` provided as the template
 variable.
 
@@ -130,4 +122,6 @@ render: function(template, context) {
   return template(context);
 }
 ```
+
+#### <a name="contains">`contains(parent, child)`</a> ####
 
