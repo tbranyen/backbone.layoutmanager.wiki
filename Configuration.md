@@ -11,7 +11,7 @@ To configure at a global level, start with the configure call:
 
 ``` javascript
 Backbone.Layout.configure({
-
+  // Put options here.
 });
 ```
 
@@ -21,9 +21,25 @@ Views (managed by **LayoutManager**).
 
 ### Definition ###
 
+Useful for when you want options to exist for all instances created on a
+specific View.
+
+``` javascript
+Backbone.Layout.extend({
+  // Put options here.
+});
+```
+
 ### Instance ###
 
-### Defaults ###
+Lastly, you can specify options while creating a new instance, which can be
+very handle for on-the-fly Views.
+
+``` javascript
+new Backbone.Layout({ /* Put options here. */ });
+```
+
+### Properties and methods ###
 
 There are several predefined defaults that you may wish to change depending on
 your setup.
@@ -34,16 +50,25 @@ __Quick access__: [`prefix`](#prefix) [`deferred`](#deferred) [`fetch`](#fetch)
 
 #### <a name="prefix">`prefix`</a> ####
 
-A string value that will be prefixed to the `template` property of all
-managed Views when `fetch` is called.
+A string value that will be prefixed to the `template` property of all managed
+Views when `fetch` is called.  You should always end with a trailing `/`.
+
+__Default:__
 
 ``` javascript
 prefix: ""
 ```
 
+__Example:__
+
+``` javascript
+prefix: "app/templates/"
+```
+
 #### <a name="deferred">`deferred`</a> ####
-Uses jQuery deferreds for internal operation, this may be overridden to use
-a different Promises/A compliant deferred.
+Uses jQuery deferreds for internal operation and the return value for `render`.
+
+__Default:__
 
 ``` javascript
 deferred: function() {
@@ -51,9 +76,19 @@ deferred: function() {
 }
 ```
 
+__Example:__
+
+``` javascript
+deferred: function() {
+  return _.Deferred();
+}
+```
+
 #### <a name="fetch">`fetch(path)`</a> ####
-Uses jQuery to find a selector and returns its `innerHTML` content as a string
-or template function (either works).
+Uses jQuery to find a selector and returns its `innerHTML` content as a
+template function.  This method may be asynchronous.
+
+__Default:__
 
 ``` javascript
 fetch: function(path) {
@@ -61,45 +96,67 @@ fetch: function(path) {
 }
 ```
 
-#### <a name="partial">`partial(root, name, $el, [insert])`</a> ####
-Uses jQuery to find the View's location and inserts the rendered
-element there.  The append property determines if the View should
-append, defaults to replace via innerHTML.
+__Example:__
 
 ``` javascript
-partial: function(root, name, el, append) {
-  // If no selector is specified, assume the parent should be added to.
-  var $root = name ? $(root).find(name) : $(root);
+fetch: function(path) {
+  // To put this method into async-mode, simply call `async` and store the
+  // return value (callback function).
+  var done = this.async();
 
-  // If no root found, return false
-  if (!$root.length) {
-    return false;
-  }
-
-  // Use the append method if append argument is true.
-  this[append ? "append" : "html"]($root, el);
-
-  // If successfully added, return true
-  return true;
+  // Asynchronously fetch the path in `template` and compile the contents
+  // into a template.
+  $.get(path, function(contents) {
+    // Call the asynchronous callback with the function.
+    done(_.template(contents);
+  }, "text");
 }
 ```
 
-#### <a name="html">`html($root, content)`</a> ####
-Override this with a custom HTML method, passed a root element and an
-element to replace the innerHTML with.
+#### <a name="partial">`partial(root, name, $el, [insert])`</a> ####
+Uses jQuery to find the View's location and inserts the rendered element there.
+The `insert` property determines if the View should be inserted instead of
+replacing the parent's contents.  Defaults to replace via `innerHTML`.
+
+You should typically not need to override this method.
+
+__Default:__
 
 ``` javascript
-html: function(root, el) {
-  $(root).html(el);
+partial: function(root, name, $el, insert) {
+  // If no selector is specified, assume the parent should be added to.
+  var $root = name ? $(root).find(name) : $(root);
+
+  // Use the insert method if insert argument is true.
+  if (insert) {
+    this.insert($root, $el);
+  } else {
+    this.html($root, $el);
+  }
+}
+```
+
+#### <a name="html">`html($root, contents)`</a> ####
+Override this with a custom HTML method, passed a root jQuery collection and an
+contents (may be a DOM Element or a String) to replace the `innerHTML` with.
+
+__Default:__
+
+``` javascript
+html: function($root, contents) {
+  $root.html(content);
 }
 ```
 
 #### <a name="insert">`insert($root, $el)`</a> ####
-Very similar to HTML except this one will appendChild.
+Very similar to HTML except this one will appendChild and only every receives
+jQuery collections.
+
+__Default:__
 
 ``` javascript
-append: function(root, el) {
-  $(root).append(el);
+append: function($root, $el) {
+  $root.append($el);
 }
 ```
 
@@ -115,7 +172,9 @@ when: function(promises) {
 
 #### <a name="render">`render(template, context)`</a> ####
 Renders a template with the `Function` or `String` provided as the template
-variable.
+variable.  This method may be asynchronous.
+
+__Default:__
 
 ``` javascript
 render: function(template, context) {
@@ -123,5 +182,31 @@ render: function(template, context) {
 }
 ```
 
+__Example:__
+
+``` javascript
+render: function(template, context) {
+  // To put this method into async-mode, simply call `async` and store the
+  // return value (callback function).
+  var done = this.async();
+
+  // Assuming the template function accepts the context object and a callback
+  // function, this is how you would render the template.
+  template(context, function(contents) {
+    done(contents);
+  });
+}
+```
+
 #### <a name="contains">`contains(parent, child)`</a> ####
 
+This method uses jQuery to determine if a child element exists in a parent
+element.  This method will always received DOM Elements as arguments.
+
+__Default:__
+
+``` javascript
+contains: function(parent, child) {
+  return $.contains(parent, child);
+}
+```
