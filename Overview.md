@@ -29,7 +29,7 @@ Backbone and provide essential lacking features like: template lifecycle,
 structuring layouts, ensuring proper cleanup for all Views, and giving you
 control with a concise API.
 
-## View management without something like LayoutManager ##
+## How to write LayoutManager ##
 
 *This is an artifical narrative, I don't know who you are or what your skill
 level is, so this is written assuming you're completely green to Backbone
