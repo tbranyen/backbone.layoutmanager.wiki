@@ -11,7 +11,7 @@ Depends on Underscore, Backbone, and jQuery. You can swap out the dependencies w
 
 * [[Overview]]
 * [[Configuration]]
-* [[Layouts]]
+* [[Basics]]
 * [[Nested views]]
 * [[Templates]]
 * [[Rendering]]
