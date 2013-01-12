@@ -205,7 +205,7 @@ var BaseView = Backbone.View.extend({
   // get the contents.
   fetch: function(done) {
     // Using jQuery, execute a GET request to asynchronously load the template
-    from the filesystem.
+    // from the filesystem.
     $.get(this.template, function(contents) {
       // Trigger the callback with the compiled template function.
       done(_.template(contents));
