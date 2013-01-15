@@ -132,10 +132,158 @@ Backbone.Layout.configure({
 
 ## Serializing ##
 
-When your template has been
+Once you have loaded your template function into the View using an above
+method, you'll want to be able to provide the correct data to render.
+
+*The `serialize` property is named the same as the example in the Backbone
+documentation to reduce confusion.*
 
 ### Function ###
 
+Use a function for `serialize` when you have data changing dynamically such as
+models, collections, etc.
+
+``` javascript
+Backbone.Layout.extend({
+  serialize: function() {
+    return { user: this.model };
+  }
+});
+```
+
+This will provide `this.model` as `user` inside of your templates.  If you are
+not using a template engine that supports inline JavaScript, you want to pass
+the raw attributes instead.
+
+``` javascript
+Backbone.Layout.extend({
+  serialize: function() {
+    return { user: _.clone(this.model.attributes) };
+  }
+});
+```
+
+When you provide a collection or anything iterable, it is considered a good
+practice to pass it as a wrapped (chained) underscore object.
+
+``` javascript
+Backbone.Layout.extend({
+  serialize: function() {
+    return {
+      // Wrap the users collection.
+      users: _.chain(this.collection)
+    };
+  }
+});
+```
+
+The benefit here is that you no longer depend on an `_` variable inside your
+templates and it becomes easier to read:
+
+``` html
+<% users.each(function(user) { %>
+```
+
+instead of:
+
+``` html
+<% _.each(users, function(user) { %>
+```
+
 ### Object ###
 
+If your content never changes, or you want to assign the context manually at
+run-time, you can use an object instead of a function.  This is very similar
+to how Backbone handles almost all dynamic values (think `Model#url`).
+
+``` javascript
+// Create a demo Layout.
+var myLayout = new Backbone.Layout({
+  template: _.template("<%= msg %>")
+});
+
+// Set the data.
+myLayout.serialize = { msg: "Hello world!" };
+```
+
 ## Rendering ##
+
+### When to render ###
+
+If you nest a View and call `render` on the parent, you will not need to call
+render on the nested View.  The `render` logic will always iterate over nested
+Views and ensure they are rendered properly.
+
+Sometimes it's confusing as to when you should trigger render.  Take this
+common scenario:
+
+``` javascript
+Backbone.Layout.extend({
+  addView: function(model, render) {
+    // Insert a nested View into this View.
+    var view = this.insertView(new ItemView({ model: model }));
+
+    // Only trigger render if it not inserted inside `beforeRender`.
+    if (render !== false) {
+      view.render();
+    }
+  },
+
+  beforeRender: function() {
+    this.collection.each(function(model) {
+      this.addView({ model: model }, false);
+    }, this);
+  },
+
+  initialize: function() {
+    this.listenTo(this.collection, "add", this.addView);
+  }
+});
+```
+
+There is special logic inside of `addView` that conditionally determines if you
+should render or not.  This is semi-fragile and hopefully a more
+straightforward method will arise.
+
+### The return value ###
+
+Whenever you call `render` you will receive back a Deferred object, which can
+be used to know when the render has completed.
+
+``` javascript
+myLayout.render().then(function() {
+  /* Rendering has completed. */
+});
+```
+
+If you want access to the View, the Deferred returns with a property `view`
+that you can access to continue chaining.
+
+``` javascript
+myLayout.render().view.$el.appendTo("body");
+```
+
+### Keeping an inserted View ###
+
+Whenever you insert a View and render it, if it has already rendered it will
+be deleted.  This prevents duplicates in lists.  Since this is not always
+desired behavior, you may want to add a property to the view: `keep: true`.
+
+This property will keep the View from being removed.
+
+Example:
+
+``` javascript
+var AppendedView = Bacbone.Layout.extend({
+  keep: true
+});
+
+// Insert into my layout.
+myLayout.insertView(".insert-region", new AppendedView());
+
+// Render.
+myLayout.getView(".insert-region").render();
+
+// Render twice! Doesn't get removed.
+myLayout.getView(".insert-region").render();
+```

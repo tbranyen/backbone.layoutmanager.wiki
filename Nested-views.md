@@ -73,4 +73,31 @@ Backbone.View.extend({
 
 ## Getting ##
 
+Once you've created a nested View relationship, it may be desirable to get
+access to the View object.  There are many ways of doing this, which you can
+see in the [[Methods]] documentation.
+
+
+``` javascript
+// The most basic form of getting a View is passing a selector name, this will
+// always return a single View.
+var someView = myLayout.getView(".some-selector");
+
+// If you have many Views under the selector, from `insertView`, you can use
+// `getViews` instead.  This returns an underscore wrapped array of Views.
+myLayout.getViews(".another-selector").each(function(view) {
+  // Do something with the nested View.
+});
+
+// The last way is providing an Object, which internally uses `_.where`.
+var someView = myLayout.getView({ template: "some-template" });
+```
+
 ## Removing ##
+
+This method works similar to `getView` except that you will remove any View and
+its nested Views as well.
+
+``` javascript
+myLayout.removeView(".some-selector");
+```
