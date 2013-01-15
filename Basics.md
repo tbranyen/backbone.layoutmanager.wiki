@@ -33,9 +33,35 @@ require(["backbone.layoutmanager"], function(Layout) {
 });
 ```
 
-### Configuratoin ###
-
 ### Instance ###
+
+Creating a new instance is easy.
+
+``` javascript
+// Example Layout.
+var layout = new Backbone.Layout({ template: "#layout" });
+```
+
+If you want to differeniate between your Layouts and nested Views, you can set
+the `manage: true` property globally and use `View` like `Layout`.
+
+``` javascript
+// Set all View's to be managed by LayoutManager.
+Backbone.Layout.configure({ manage: true });
+
+// Example View.
+var view = new Backbone.View({ template: "#view" });
+```
+
+#### Methods ####
+
+When you create a new instance you can access a number of [[Methods]].
+
+Example of usage:
+
+``` javascript
+myView.insertView(".something", new SomeView()).render();
+```
 
 ## The View object. ##
 
