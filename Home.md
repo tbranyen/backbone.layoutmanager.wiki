@@ -26,6 +26,10 @@ Depends on Underscore, Backbone, and jQuery. You can swap out the dependencies w
 * [[From 0.7 to 0.8]]
 * [[From 0.6 to 0.7]]
 
+## Legacy ##
+
+* [[0.6.6 Documentation]]
+
 ## How to contribute ##
 
 * [[Guide]]
