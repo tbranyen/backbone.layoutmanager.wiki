@@ -18,7 +18,6 @@ Backbone.Layout.configure({
 From here you specify global values that will appear in `options` for all
 Views (managed by **LayoutManager**).
 
-
 ### Definition ###
 
 Useful for when you want options to exist for all instances created on a

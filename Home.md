@@ -13,7 +13,7 @@ Depends on Underscore, Backbone, and jQuery. You can swap out the dependencies w
 * [[Configuration]]
 * [[Basics]]
 * [[Nested views]]
-* [[Template engines]]
+* [[Template rendering]]
 * [[Rendering]]
 
 ## API reference ##

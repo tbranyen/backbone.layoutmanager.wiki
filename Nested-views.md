@@ -3,7 +3,7 @@ There are many ways to work with a View hierarchy relationship.
 *It's important to note here that all Layouts and managed Views are identical,
 the only difference is semantics.*
 
-## Setting/Replacing Views ##
+## Setting ##
 
 The following method simply add the View's into the virtual hierarchy.  This
 means that will not be visible until you render, which you need to do yourself.
@@ -32,12 +32,34 @@ you can use the `setView` method:
 myLayout.setView("header", new HeaderView());
 ```
 
-## Inserting Views ##
+## Inserting ##
 
 Inserting a single View is useful for rendering collections and injecting one
 off modal-style Views.
 
-Most useful when paired with `beforeRender`:
+### Using views object ###
+
+You can set multiple Views to be inserted by using an Array in the `views`
+object.
+
+**Remember that an empty string for the region name `""` will insert directly
+into the parent.**
+
+``` javascript
+Backbone.Layout.extend({
+  views: {
+    "": [
+      new HeaderView(),
+      new ContentView(),
+      new FooterView()
+    ]
+  }
+});
+```
+
+### Dynamically inserting Views ###
+
+Very useful when paired with `beforeRender`:
 
 ``` javascript
 Backbone.View.extend({
@@ -48,3 +70,7 @@ Backbone.View.extend({
   }
 });
 ```
+
+## Getting ##
+
+## Removing ##
