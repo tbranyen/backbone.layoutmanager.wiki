@@ -15,6 +15,7 @@ Depends on Underscore, Backbone, and jQuery. You can swap out the dependencies w
 * [[Example usage]]
 * [[Nested views]]
 * [[Template rendering]]
+* [[LayoutManager in Node.js]]
 
 ## API reference ##
 
