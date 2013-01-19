@@ -7,10 +7,11 @@ Ensure you have [Node.js](http://nodejs.org) installed.  The version should be a
 Open a terminal in your project directory and install with:
 
 ``` bash
+npm install backbone
 npm install backbone.layoutmanager
 ```
 
-This will automatically install all dependencies into your `node_modules` folder.  You can then require it and use as you would inside the browser environment.
+This will automatically install all dependencies into your `node_modules` folder.  You *should* install Backbone before LayoutManager, so that `Backbone` will be augmented with `Layout`.  You can then require it and use as you would inside the browser environment.
 
 ## Browser ##
 
