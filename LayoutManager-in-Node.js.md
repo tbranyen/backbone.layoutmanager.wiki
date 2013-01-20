@@ -6,10 +6,10 @@ Please see the [[Installation]] section for details on how to install LayoutMana
 
 ### Including ###
 
-LayoutManager is included via Node.js’s `require` API:
+LayoutManager is included via Node.js's `require` API:
 
-```javascript
-var LayoutManager = require(‘backbone.layoutmanager’);
+``` javascript
+var LayoutManager = require("backbone.layoutmanager");
 ```
 
 LayoutManager will use its own instance of Backbone.js unless you have installed Backbone.js prior to installing LayoutManager.
@@ -22,13 +22,13 @@ Besides the special considerations listed below, usage of LayoutManager in Node.
 
 Because LayoutManager code traditionally runs in the browser, there are a number of conventions that should be avoided when writing code for Node.js:
 
-- **DOM**: Simply put, there is no Document Object Model in Node.js. A view’s `el` property may  *not* function as it does in the browser. Additionally, DOM events like “click” or “focus” will neither bind nor trigger.o traverse and manipulate HTML structures.
+- **DOM**: Simply put, there is no Document Object Model in Node.js. A view's `el` property may  *not* function as it does in the browser. Additionally, DOM events like “click” or “focus” will neither bind nor trigger.o traverse and manipulate HTML structures.
 - **jQuery**: LayoutManager uses [the cheerio library](https://github.com/MatthewMueller/cheerio) to render and traverse HTML structures. You can access Cheerio via `LayoutManager.$`, but please refer to the Cheerio documentation for details regarding API parity with jQuery.
-- **Promises API**: In Node.js, LayoutManager relies on [the underscore.deferred library](https://github.com/wookiehangover/underscore.Deferred)’s implementation of `when` and `Deferred`.
+- **Promises API**: In Node.js, LayoutManager relies on [the underscore.deferred library](https://github.com/wookiehangover/underscore.Deferred)'s implementation of `when` and `Deferred`.
 
 ### Global Configuration ###
 
-We’ve configured LayoutManager to work naturally when running in Node.js. This includes overrides to the following methods
+We've configured LayoutManager to work naturally when running in Node.js. This includes overrides to the following methods
 
 - `fetch` reads from the filesystem
 - `deferred` uses Underscore.Deferred
