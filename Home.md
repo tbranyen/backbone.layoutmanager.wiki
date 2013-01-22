@@ -19,7 +19,7 @@ Depends on Underscore, Backbone, and jQuery. You can swap out the dependencies w
 
 ## API reference ##
 
-* [[Properties and Methods API]]
+* [[Properties and Methods]]
 * [[Events]]
 
 ## Migration guides ##
