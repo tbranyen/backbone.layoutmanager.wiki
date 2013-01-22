@@ -36,7 +36,7 @@ best practices below for more information on alternative methods.
 
 When the template property is not `null`, `undefined`, or a `function` it will
 be passed to a configurable method `fetch`.  You can read more about this in
-[[Methods]].
+[[Properties and Methods]].
 
 If the template is not a string, it will be passed unchanged to `fetch`.  If
 the template property is a string and you have a `prefix` property set, the
