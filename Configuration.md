@@ -135,22 +135,28 @@ fetch: function(path) {
 }
 ```
 
-#### <a name="partial">`partial(root, name, $el, [insert])`</a> ####
+#### <a name="partial">`partial($root, $el, rentManager, manager)`</a> ####
 Uses jQuery to find the View's location and inserts the rendered element there.
-The `insert` property determines if the View should be inserted instead of
-replacing the parent's contents.  Defaults to replace via `innerHTML`.
+Use the `manager` object to determine if the View is in `insert` mode, and if
+so, the View should be inserted instead of replacing the parent's contents.
+Defaults to replace via `innerHTML`.  The `rentManager` argument refers to the
+root's `__manager__` object.  You can detect if the View is being inserted into
+a View that's managing it's own element, in which case you'd want `filter`
+instead of `find`.
 
 You should typically not need to override this method.
 
 __Default:__
 
 ``` javascript
-partial: function(root, name, $el, insert) {
-  // If no selector is specified, assume the parent should be added to.
-  var $root = name ? $(root).find(name) : $(root);
+partial: function($root, $el, rentManager, manager) {
+  // If selector is specified, attempt to find it.
+  if (manager.selector) {
+    $root = $root[rentManager.noel ? "filter" : "find"](manager.selector);
+  }
 
   // Use the insert method if insert argument is true.
-  if (insert) {
+  if (manager.insert) {
     this.insert($root, $el);
   } else {
     this.html($root, $el);
