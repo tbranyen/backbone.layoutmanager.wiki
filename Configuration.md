@@ -43,9 +43,9 @@ new Backbone.Layout({ /* Put options here. */ });
 There are several predefined defaults that you may wish to change depending on
 your setup.
 
-__Quick access__: [`prefix`](#prefix) [`deferred`](#deferred) [`fetch`](#fetch)
-[`partial`](#partial) [`html`](#html) [`insert`](#insert) [`when`](#when)
-[`render`](#render) [`contains`](#contains)
+__Quick access__: [`prefix`](#prefix) [`manage`](#manage) [`el`](#el)
+[`deferred`](#deferred) [`fetch`](#fetch) [`partial`](#partial) [`html`](#html)
+[`insert`](#insert) [`when`](#when) [`render`](#render) [`contains`](#contains)
 
 #### <a name="prefix">`prefix`</a> ####
 
@@ -62,6 +62,29 @@ __Example:__
 
 ``` javascript
 prefix: "app/templates/"
+```
+
+#### <a name="manage">`manage`</a> ####
+
+A boolean value that determines if `setupView` should be called automatically
+for the Backbone.View.  This is really useful to treat Views as Layouts.
+
+__Example:__
+
+``` javascript
+manage: true
+```
+
+#### <a name="prefix">`el`</a> ####
+
+A boolean value that determines if the View's element should derive from the
+template or the View.  If you set to `false`, the View's internal `el` will be
+set to the template.
+
+__Example:__
+
+``` javascript
+el: false
 ```
 
 #### <a name="deferred">`deferred`</a> ####
