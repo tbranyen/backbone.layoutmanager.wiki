@@ -25,9 +25,9 @@ Marionette might be what you're looking for.  If you are more comfortable
 working with CoffeeScript, Chaplin may be up your alley.
 
 **LayoutManager** is for you if you are looking for a plugin to augment
-Backbone and provide essential lacking features like: template lifecycle,
+Backbone and provide essential lacking features like: full template lifecycle,
 structuring layouts, ensuring proper cleanup for all Views, and giving you
-control with a concise API.
+control of your nested Views with a concise API.
 
 ## How to write LayoutManager ##
 
