@@ -16,12 +16,12 @@ use **LayoutManager** you will have full flexibility to use any DOM library and
 template engine.
 
 There are many other solutions that attempt to solve the View management
-problem.  You may encounter projects like MarionetteJS, Chaplin, Thorax,
+problem.  You may encounter projects like Marionette, Chaplin, Thorax,
 ViewMaster, etc.  It's very worthwhile to research and investigate what problem
 each project is attempting to solve.  For instance if you want deep View
 integration with Handlebars out-of-the-box, you should look into Thorax.  If
 you want a very opinionated way of structuring decoupled applications,
-MarionetteJS might be what you're looking for, also if you are more comfortable
+Marionette might be what you're looking for.  If you are more comfortable
 working with CoffeeScript, Chaplin may be up your alley.
 
 **LayoutManager** is for you if you are looking for a plugin to augment
