@@ -274,7 +274,7 @@ This property will keep the View from being removed.
 Example:
 
 ``` javascript
-var AppendedView = Bacbone.Layout.extend({
+var AppendedView = Backbone.Layout.extend({
   keep: true
 });
 
