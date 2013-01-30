@@ -46,7 +46,7 @@ If you want to differeniate between your Layouts and nested Views, you can set
 the `manage: true` property globally and use `View` like `Layout`.
 
 ``` javascript
-// Set all View's to be managed by LayoutManager.
+// Set all Views to be managed by LayoutManager.
 Backbone.Layout.configure({ manage: true });
 
 // Example View.
