@@ -243,7 +243,7 @@ var MyFirstView = BaseView.extend({
   }
 });
 ```
-You're code creating the View instance now looks like this:
+Your code creating the View instance now looks like this:
 
 ``` javascript
 // Create a new instance.
