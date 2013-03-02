@@ -130,7 +130,7 @@ fetch: function(path) {
   // into a template.
   $.get(path, function(contents) {
     // Call the asynchronous callback with the function.
-    done(_.template(contents);
+    done(_.template(contents));
   }, "text");
 }
 ```
