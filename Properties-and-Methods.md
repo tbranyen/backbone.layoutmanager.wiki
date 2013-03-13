@@ -164,7 +164,7 @@ myLayout.$el.appendTo("body");
 myLayout.render().view.$el.appendTo("body");
 ```
 
-#### <a name="setView">`setView`</a> ####
+#### <a name="setView([name], view, [insert])">`setView`</a> ####
 
 Accepts an optional selector name, a required View, and an optional insert boolean flag.
 
