@@ -43,11 +43,7 @@ new Backbone.Layout({ /* Put options here. */ });
 There are several predefined defaults that you may wish to change depending on
 your setup.
 
-__Quick access__: [`prefix`](#prefix) [`manage`](#manage) [`el`](#el)
-[`deferred`](#deferred) [`fetch`](#fetch) [`partial`](#partial) [`html`](#html)
-[`insert`](#insert) [`when`](#when) [`render`](#render) [`contains`](#contains)
-
-#### <a name="prefix">`prefix`</a> ####
+#### `prefix` ####
 
 A string value that will be prefixed to the `template` property of all managed
 Views when `fetch` is called.  You should always end with a trailing `/`.
@@ -87,7 +83,7 @@ __Example:__
 el: false
 ```
 
-#### <a name="deferred">`deferred`</a> ####
+#### `deferred` ####
 Uses jQuery deferreds for internal operation and the return value for `render`.
 
 __Default:__
@@ -106,7 +102,7 @@ deferred: function() {
 }
 ```
 
-#### <a name="fetch">`fetch(path)`</a> ####
+#### `fetch(path)` ####
 Uses jQuery to find a selector and returns its `innerHTML` content as a
 template function.  This method may be asynchronous.
 
@@ -135,7 +131,7 @@ fetch: function(path) {
 }
 ```
 
-#### <a name="partial">`partial($root, $el, rentManager, manager)`</a> ####
+#### `partial($root, $el, rentManager, manager)` ####
 Uses jQuery to find the View's location and inserts the rendered element there.
 Use the `manager` object to determine if the View is in `insert` mode, and if
 so, the View should be inserted instead of replacing the parent's contents.
@@ -164,7 +160,7 @@ partial: function($root, $el, rentManager, manager) {
 }
 ```
 
-#### <a name="html">`html($root, contents)`</a> ####
+#### `html($root, contents)` ####
 Override this with a custom HTML method, passed a root jQuery collection and an
 contents (may be a DOM Element or a String) to replace the `innerHTML` with.
 
@@ -176,7 +172,7 @@ html: function($root, contents) {
 }
 ```
 
-#### <a name="insert">`insert($root, $el)`</a> ####
+#### `insert($root, $el)` ####
 Very similar to HTML except this one will appendChild and only every receives
 jQuery collections.
 
@@ -188,7 +184,7 @@ append: function($root, $el) {
 }
 ```
 
-#### <a name="when">`when(promises)`</a> ####
+#### `when(promises)` ####
 This function will trigger callbacks based on the success/failure of one or
 more deferred objects.
 
@@ -198,7 +194,7 @@ when: function(promises) {
 }
 ```
 
-#### <a name="render">`render(template, context)`</a> ####
+#### `render(template, context)` ####
 Renders a template with the `Function` or `String` provided as the template
 variable.  This method may be asynchronous.
 
@@ -226,7 +222,7 @@ render: function(template, context) {
 }
 ```
 
-#### <a name="contains">`contains(parent, child)`</a> ####
+#### `contains(parent, child)` ####
 
 This method uses jQuery to determine if a child element exists in a parent
 element.  This method will always received DOM Elements as arguments.
