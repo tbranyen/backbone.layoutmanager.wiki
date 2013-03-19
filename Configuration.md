@@ -245,3 +245,13 @@ contains: function(parent, child) {
   return $.contains(parent, child);
 }
 ```
+
+#### `suppressWarnings` ####
+
+This property may be set to `true` or `false`.  If you set this to `true` all `console.warn`'s will be silenced.
+
+__Default:__
+
+``` javascript
+suppressWarnings: false
+```
