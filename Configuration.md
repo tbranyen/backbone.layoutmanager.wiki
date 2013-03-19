@@ -94,6 +94,16 @@ It is not recommended __nor suppported__ to use multiple top level elements.  Th
 
 You will receive a `console.warn` message along with a stack trace in your developer tools console.  There are many inconsistencies and problems related to multiple top level elements and Backbone.  If you know the risks and understand the pitfalls you can suppress this warning with `Backbone.configure({ suppressWarnings: true });`.
 
+#### `suppressWarnings` ####
+
+This property may be set to `true` or `false`.  If you set this to `true` all `console.warn`'s will be silenced.
+
+__Default:__
+
+``` javascript
+suppressWarnings: false
+```
+
 #### `deferred` ####
 Uses jQuery deferreds for internal operation and the return value for `render`.
 
@@ -244,14 +254,4 @@ __Default:__
 contains: function(parent, child) {
   return $.contains(parent, child);
 }
-```
-
-#### `suppressWarnings` ####
-
-This property may be set to `true` or `false`.  If you set this to `true` all `console.warn`'s will be silenced.
-
-__Default:__
-
-``` javascript
-suppressWarnings: false
 ```
