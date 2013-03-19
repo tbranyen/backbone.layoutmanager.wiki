@@ -64,7 +64,7 @@ __Example:__
 prefix: "app/templates/"
 ```
 
-#### <a name="manage">`manage`</a> ####
+#### `manage` ####
 
 A boolean value that determines if `setupView` should be called automatically
 for the Backbone.View.  This is really useful to treat Views as Layouts.
@@ -75,7 +75,7 @@ __Example:__
 manage: true
 ```
 
-#### <a name="prefix">`el`</a> ####
+#### `el` ####
 
 A boolean value that determines if the View's element should derive from the
 template or the View.  If you set to `false`, the View's internal `el` will be
