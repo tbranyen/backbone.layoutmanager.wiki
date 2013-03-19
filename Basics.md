@@ -42,7 +42,7 @@ Creating a new instance is easy.
 var layout = new Backbone.Layout({ template: "#layout" });
 ```
 
-If you want to differeniate between your Layouts and nested Views, you can set
+If you want to differentiate between your Layouts and nested Views, you can set
 the `manage: true` property globally and use `View` like `Layout`.
 
 ``` javascript
