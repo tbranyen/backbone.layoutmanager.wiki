@@ -200,7 +200,7 @@ jQuery collections.
 __Default:__
 
 ``` javascript
-append: function($root, $el) {
+insert: function($root, $el) {
   $root.append($el);
 }
 ```
