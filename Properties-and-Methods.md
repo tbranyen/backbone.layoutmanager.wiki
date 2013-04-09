@@ -174,7 +174,7 @@ The `name` argument is a selector or any value that can be used by the `partial`
 
 The `view` is either a Backbone.Layout or a managed Backbone.View.  If you pass anything other than this, you will see an exception thrown saying: "Please set `View#manage` property with selector '?' to `true`".  This indicates you passed either a valid Backbone.View that isn't managed or you passed a completely wrong kind of object.
 
-The `insert` property determines if the View is replacing all the content within the selector region or simp lying appending into it.  There is an `insert` configuration method you can override to change this behavior.
+The `insert` property determines if the View is replacing all the content within the selector region or simply appending into it.  There is an `insert` configuration method you can override to change this behavior.
 
 ``` javascript
 // Using all three arguments to insert a NavLinkView into the sidebar.
