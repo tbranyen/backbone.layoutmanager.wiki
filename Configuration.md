@@ -32,7 +32,7 @@ Backbone.Layout.extend({
 ### Instance ###
 
 Lastly, you can specify options while creating a new instance, which can be
-very handle for on-the-fly Views.
+very handy for on-the-fly Views.
 
 ``` javascript
 new Backbone.Layout({ /* Put options here. */ });
