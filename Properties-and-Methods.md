@@ -95,7 +95,7 @@ myLayout.getViews(".users").each(function(nestedView) {
 var nestedUserViews = myLayout.getViews(".users").value();
 ```
 
-#### <a name="insertView([selector], view)">`insertView`</a> ####
+#### <a name="insertView">`insertView([selector], view)`</a> ####
 
 Accepts an optional selector and a required View.
 
@@ -109,7 +109,7 @@ myLayout.insertView("footer", new FooterView());
 myLayout.insertView(new FooterView({ tagName: "footer" }));
 ```
 
-#### <a name="insertViews(views)">`insertViews`</a> ####
+#### <a name="insertViews">`insertViews(views)`</a> ####
 
 Accepts either an array of Views or an object with a selector: view(s) mapping.
 
@@ -164,7 +164,7 @@ myLayout.$el.appendTo("body");
 myLayout.render().view.$el.appendTo("body");
 ```
 
-#### <a name="setView([name], view, [insert])">`setView`</a> ####
+#### <a name="setView">`setView([name], view, [insert])`</a> ####
 
 Accepts an optional selector name, a required View, and an optional insert boolean flag.
 
