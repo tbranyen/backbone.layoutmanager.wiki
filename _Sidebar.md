@@ -1,9 +1,9 @@
-** Getting started **
+**Getting started**
 
 * [[Installation]]
 * [[Tutorials, Screencasts, & Examples]]
 
-** Usage **
+**Usage**
 
 * [[Overview]]
 * [[Configuration]]
@@ -13,21 +13,21 @@
 * [[Template rendering]]
 * [[LayoutManager in Node.js]]
 
-** API reference **
+**API reference**
 
 * [[Properties and Methods]]
 * [[Events]]
 
-** Migration guides **
+**Migration guides**
 
 * [[From 0.7 to 0.8]]
 * [[From 0.6 to 0.7]]
 
-** Legacy **
+**Legacy**
 
 * [[0.6.6 Documentation]]
 
-** How to contribute **
+**How to contribute**
 
 * [[Guide]]
 * [[Running unit tests]]
