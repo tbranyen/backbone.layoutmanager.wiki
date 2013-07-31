@@ -20,6 +20,7 @@
 
 **Migration guides**
 
+* [[From 0.8 to 0.9]]
 * [[From 0.7 to 0.8]]
 * [[From 0.6 to 0.7]]
 
