@@ -167,13 +167,20 @@ __Default:__
 
 ``` javascript
 partial: function($root, $el, rentManager, manager) {
+  var $filtered;
+
   // If selector is specified, attempt to find it.
   if (manager.selector) {
-    $root = $root[rentManager.noel ? "filter" : "find"](manager.selector);
+    if (rentManager.noel) {
+      $filtered = $root.filter(manager.selector);
+      $root = $filtered.length ? $filtered : $root.find(manager.selector);
+    } else {
+      $root = $root.find(manager.selector);
+    }
   }
 
-  // Use the insert method if insert argument is true.
-  if (manager.insert) {
+  // Use the insert method if the parent's `insert` argument is true.
+  if (rentManager.insert) {
     this.insert($root, $el);
   } else {
     this.html($root, $el);
@@ -184,6 +191,8 @@ partial: function($root, $el, rentManager, manager) {
 #### `html($root, contents)` ####
 Override this with a custom HTML method, passed a root jQuery collection and an
 contents (may be a DOM Element or a String) to replace the `innerHTML` with.
+If this is overridden, it will be used when applying templates and when using
+`setView`.
 
 __Default:__
 
@@ -193,9 +202,54 @@ html: function($root, contents) {
 }
 ```
 
+#### `htmlBatch(rootView, subViews, selector)` ####
+Used for inserting subViews in a single batch.  This gives a small
+performance boost as we write to a disconnected fragment instead of to the
+DOM incrementally. LayoutManager will use this method internally when
+encountering a parent view with multiple children under the same selector.  
+jQuery will use a DocumentFragment for the batch update,
+but Cheerio in Node will not.
+
+You should typically not need to override this method.
+
+__Default:__
+
+``` javascript
+htmlBatch: function(rootView, subViews, selector) {
+  // Shorthand the parent manager object.
+  var rentManager = rootView.__manager__;
+  // Create a simplified manager object that tells partial() where
+  // place the elements and whether to use html() or insert().
+  var manager = { selector: selector, insert: rentManager.insert };
+
+  // Get the elements to be inserted into the root view.
+  var els = _.reduce(subViews, function(memo, sub) {
+    // Check if keep is present - do boolean check in case the user
+    // has created a `keep` function.
+    var keep = typeof sub.keep === "boolean" ? sub.keep : sub.options.keep;
+    // If a subView is present, don't push it.  This can only happen if
+    // `keep: true`.  We do the keep check for speed as $.contains is not
+    // cheap.
+    var exists = keep && $.contains(rootView.el, sub.el);
+
+    // If there is an element and it doesn't already exist in our structure
+    // attach it.
+    if (sub.el && !exists) {
+      memo.push(sub.el);
+    }
+
+    return memo;
+  }, []);
+
+  // Use partial to apply the elements. Wrap els in jQ obj for cheerio.
+  return this.partial(rootView.$el, $(els), rentManager, manager);
+}
+```
+
 #### `insert($root, $el)` ####
-Very similar to HTML except this one will appendChild and only every receives
-jQuery collections.
+Very similar to HTML except this one will appendChild and only ever receives
+jQuery collections. If this is overridden on a parent view, it will be
+used when inserting child views (`insertView`).
 
 __Default:__
 
