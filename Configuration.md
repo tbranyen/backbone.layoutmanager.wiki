@@ -46,7 +46,7 @@ your setup.
 #### `prefix` ####
 
 A string value that will be prefixed to the `template` property of all managed
-Views when `fetch` is called.  You should always end with a trailing `/`.
+Views when `fetchTemplate` is called.  You should always end with a trailing `/`.
 
 __Default:__
 
@@ -123,14 +123,14 @@ deferred: function() {
 }
 ```
 
-#### `fetch(path)` ####
+#### `fetchTemplate(path)` ####
 Uses jQuery to find a selector and returns its `innerHTML` content as a
 template function.  This method may be asynchronous.
 
 __Default:__
 
 ``` javascript
-fetch: function(path) {
+fetchTemplate: function(path) {
   return _.template($(path).html());
 }
 ```
@@ -138,7 +138,7 @@ fetch: function(path) {
 __Example:__
 
 ``` javascript
-fetch: function(path) {
+fetchTemplate: function(path) {
   // To put this method into async-mode, simply call `async` and store the
   // return value (callback function).
   var done = this.async();
