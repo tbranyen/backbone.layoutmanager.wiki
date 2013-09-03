@@ -269,14 +269,14 @@ when: function(promises) {
 }
 ```
 
-#### `render(template, context)` ####
+#### `renderTemplate(template, context)` ####
 Renders a template with the `Function` or `String` provided as the template
 variable.  This method may be asynchronous.
 
 __Default:__
 
 ``` javascript
-render: function(template, context) {
+renderTemplate: function(template, context) {
   return template(context);
 }
 ```
@@ -284,7 +284,7 @@ render: function(template, context) {
 __Example:__
 
 ``` javascript
-render: function(template, context) {
+renderTemplate: function(template, context) {
   // To put this method into async-mode, simply call `async` and store the
   // return value (callback function).
   var done = this.async();
