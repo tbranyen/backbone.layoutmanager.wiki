@@ -21,7 +21,7 @@ npm dedupe
 
 ## Browser ##
 
-Since there is not a single agreed upon method of loading JavaScript inside of a web application, **LayoutManager** attempts to support as many efforts as possible without becoming a burden to maintain.
+Since there is no single agreed upon method of loading JavaScript inside of a web application, **LayoutManager** attempts to support as many efforts as possible without becoming a burden to maintain.
 
 ### Basic script inclusion ###
 
@@ -45,7 +45,7 @@ Make sure your configuration looks very similar to this:
 
 ``` javascript
 require.config({
-  // This part may not be necessary depending on your setup.
+  // Ensure that RequireJS knows where to find your dependencies.
   paths: {
     jquery: "/path/to/jquery",
     backbone: "/path/to/backbone",
@@ -53,18 +53,11 @@ require.config({
     layoutmanager: "/path/to/backbone.layoutmanager"
   },
 
-  // This part is definitely necessary regardless of your setup.
+  // Help RequireJS load Backbone.
   shim: {
     backbone: {
       deps: ["jquery", "underscore"],
       exports: "Backbone"
-    },
-
-    // Here we indicate that we need Backbone and all its dependencies,
-    // we also want to bind the main object.
-    layoutmanager: {
-      deps: ["backbone"],
-      exports: "Backbone.Layout"
     }
   }
 });
@@ -82,11 +75,17 @@ To install, simply configure a JamJS environment and using the `jam` tool from N
 jam install backbone.layoutmanager
 ```
 
-This will install the package and configure the dependencies for you.
+This will install the package and configure the dependencies for you.  You can then simply run:
+
+``` javascript
+require(["backbone.layoutmanager"], function(LayoutManager) {
+
+});
+```
 
 ### Bower ###
 
-If JamJS doesn't float your boat, you may want to consider [Twitter's Bower](http://twitter.github.com/bower) package manager.
+You may want to consider [Twitter's Bower](http://twitter.github.com/bower) package manager, as it is better supported than JamJS.
 
 Installing is similar to JamJS, configure the Bower environment and using the `bower` tool from NPM, run:
 
