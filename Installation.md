@@ -16,7 +16,7 @@ This will automatically install all dependencies into your `node_modules` folder
 An alternative and officially supported way of getting rid of the duplication of backbone dependencies is by running:
 
 ``` bash
-# This will remove the duplicate node_modules/backbone.layoutmanager/node_modules/backbone
+# Removes the duplicate node_modules/backbone.layoutmanager/node_modules/backbone
 npm dedupe
 ```
 
