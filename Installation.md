@@ -2,7 +2,7 @@
 
 ## Node.js ##
 
-Ensure you have [Node.js](http://nodejs.org) installed.  The version should be at least **0.6**, but you should probably use **0.8** to ensure fewer potential incompatibilities.
+Ensure you have [Node.js](http://nodejs.org) installed.  The version should be at least **0.6**, but you should probably use **0.8 or 0.10** to ensure fewer potential incompatibilities.
 
 Open a terminal in your project directory and install with:
 
