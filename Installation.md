@@ -16,7 +16,6 @@ This will automatically install all dependencies into your `node_modules` folder
 An alternative and officially supported way of getting rid of the duplication of backbone dependencies is by running:
 
 ``` bash
-# Removes the duplicate backbone dependency.
 npm dedupe
 ```
 
