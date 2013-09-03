@@ -13,6 +13,13 @@ npm install backbone.layoutmanager
 
 This will automatically install all dependencies into your `node_modules` folder.  You *should* install Backbone before LayoutManager, so that `Backbone` will be augmented with `Layout`.  You can then require it and use as you would inside the browser environment.
 
+An alternative and officially supported way of getting rid of the duplication of backbone dependencies is by running:
+
+``` bash
+# This will remove the duplicate node_modules/backbone.layoutmanager/node_modules/backbone
+npm dedupe
+```
+
 ## Browser ##
 
 Since there is not a single agreed upon method of loading JavaScript inside of a web application, **LayoutManager** attempts to support as many efforts as possible without becoming a burden to maintain.
