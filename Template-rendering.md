@@ -1,10 +1,10 @@
 One of the best parts about **LayoutManager** is working with the super
-flexible sync/async friendly `fetch` and `render` overridable methods.
+flexible sync/async friendly `fetchTemplate` and `renderTemplate` overridable methods.
 
 ## Fetching ##
 
 There are several ways of loading your templates.  If you can, try to abstract
-as much into the `fetch` method to make your `template` properties lean and
+as much into the `fetchTemplate` method to make your `template` properties lean and
 descriptive.
 
 ### Script tag hack ###
@@ -32,13 +32,13 @@ Backbone.Layout.extend({
 This is not recommended for production applications.  Check out the recommended
 best practices below for more information on alternative methods.
 
-### How template is passed to fetch ###
+### How template is passed to fetchTemplate ###
 
 When the template property is not `null`, `undefined`, or a `function` it will
-be passed to a configurable method `fetch`.  You can read more about this in
+be passed to a configurable method `fetchTemplate`.  You can read more about this in
 [[Properties and Methods]].
 
-If the template is not a string, it will be passed unchanged to `fetch`.  If
+If the template is not a string, it will be passed unchanged to `fetchTemplate`.  If
 the template property is a string and you have a `prefix` property set, the
 template will be prefixed with that properties value.
 
@@ -50,7 +50,7 @@ Backbone.Layout.extend({
   prefix: "/templates/", template: "my-template",
 
   // This method would be called with the `prefix` + `template`.
-  fetch: function(path) {
+  fetchTemplate: function(path) {
     // Path would be `/templates/my-template` here.
   }
 });
@@ -64,7 +64,7 @@ Backbone.Layout.extend({
   prefix: "script#", template: "my-template",
 
   // This method would be called with the `prefix` + `template`.
-  fetch: function(path) {
+  fetchTemplate: function(path) {
     // Path would be `script#my-template` here.
   }
 });
@@ -93,7 +93,7 @@ Backbone.Layout.extend({
 
 The default implementation is not an ideal way of loading templates and we
 highly recommend you explore other options, such as AJAX loading during
-development and precompiling for production.
+development and compiling for production.
 
 Here is an example:
 
@@ -106,7 +106,7 @@ Backbone.Layout.configure({
 
   // This method will check for prebuilt templates first and fall back to
   // loading in via AJAX.
-  fetch: function(path) {
+  fetchTemplate: function(path) {
     // Check for a global JST object.  When you build your templates for
     // production, ensure they are all attached here.
     var JST = window.JST || {};
