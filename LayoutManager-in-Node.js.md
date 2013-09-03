@@ -28,13 +28,10 @@ Because LayoutManager code traditionally runs in the browser, there are a number
 
 ### Global Configuration ###
 
-We've configured LayoutManager to work naturally when running in Node.js. This includes overrides to the following methods
+We've configured LayoutManager to work naturally when running in Node.js. This includes overrides to the following methods:
 
-- `fetch` reads from the filesystem
-- `deferred` uses Underscore.Deferred
-- `when` uses Underscore.Deferred
+- `fetchTemplate` reads from the filesystem
 - `partial` uses Cheerio
-- `contains` uses Cheerio
 
 As always, you can override these methods as you please; see the documentation on [[Configuration]] for more details.
 
