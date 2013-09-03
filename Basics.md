@@ -2,7 +2,6 @@ This section will describe getting started with **LayoutManager**.
 
 ## The Layout object. ##
 
-
 ### Accessing ###
 
 You can access this class constructor either independently from Backbone or
@@ -14,14 +13,14 @@ attached to the `Backbone` namespace.
 var Layout = require("backbone.layoutmanager");
 
 // Configure globally.
-Layout.configure({ });
+Layout.configure({});
 ```
 
 #### Basic script inclusion ####
 
 ``` javascript
 // Configure globally.
-Backbone.Layout.configure({ });
+Backbone.Layout.configure({});
 ```
 
 #### Asynchronous Module Definition (AMD) ####
@@ -29,7 +28,7 @@ Backbone.Layout.configure({ });
 ``` javascript
 require(["backbone.layoutmanager"], function(Layout) {
   // Configure globally.
-  Layout.configure({ });
+  Layout.configure({});
 });
 ```
 
