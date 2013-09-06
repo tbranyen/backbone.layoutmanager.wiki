@@ -27,23 +27,3 @@ myLayout.on("afterRender", function(view) {
 ### Cleanup ###
 
 Assuming you have an event-driven application designed, you'll need to ensure those events are properly cleaned up.  As of Backbone 0.9.9 any events bound with `listenTo` will be automatically cleaned up after calling `stopListening`.  **LayoutManager** will automatically perform this task for you at the appropriate time.  It will also continue to clean up events bound with `on` on the `model` and `collection` properties.
-
-### Event bubbling ###
-
-A new addition to **LayoutManager** is the ability to propagate custom events up the parent -> child View chain.
-
-``` javascript
-var layout = new Backbone.Layout();
-var child = new Backbone.View({ manage: true });
-
-// Insert the View.
-layout.insertView(child);
-
-// Listen to an event
-layout.on("someChildEvent", function() {
-  console.log("Event bubbled.");
-});
-
-// Trigger the event on the child.
-child.trigger("someChildEvent");
-```
