@@ -85,7 +85,7 @@ require(["backbone.layoutmanager"], function(LayoutManager) {
 
 ### Bower ###
 
-You may want to consider [Twitter's Bower](http://twitter.github.com/bower) package manager, as it is better supported than JamJS.
+You may want to consider [Twitter's Bower](http://bower.io/) package manager, as it is better supported than JamJS.
 
 Installing is similar to JamJS, configure the Bower environment and using the `bower` tool from NPM, run:
 
