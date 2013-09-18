@@ -85,7 +85,7 @@ el: false
 
 ##### Warning #####
 
-It is not recommended __nor suppported__ to use multiple top level elements.  This means if your template looks something like:
+It is not recommended __nor supported__ to use multiple top level elements.  This means if your template looks something like:
 
 ``` html
 <h1>My awesome template</h1>
