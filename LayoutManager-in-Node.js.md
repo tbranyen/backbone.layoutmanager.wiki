@@ -2,7 +2,7 @@ LayoutManager is fully compatible with [Node.js](http://nodejs.org). This means 
 
 ### Installation ###
 
-Please see the [[Installation]] section for details on how to install LayoutManager for us in Node.js.
+Please see the [[Installation]] section for details on how to install LayoutManager for use in Node.js.
 
 ### Including ###
 
