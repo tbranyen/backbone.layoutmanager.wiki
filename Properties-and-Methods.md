@@ -165,8 +165,11 @@ myLayout.$el.appendTo("body");
 // Do the above in one line.
 myLayout.render().$el.appendTo("body");
 
-// Or, when you need to use asynchronous rendering:
-myLayout.render().once('afterRender', function() {
+// If your render is asynchronous, you might want to wait until rendering
+// has completed before appending into the page. If so,
+// listen to the 'afterRender' event.
+// Alternatively, you can get a promise via myLayout.render().promise()
+myLayout.render().once('afterRender', function() { 
   myLayout.$el.appendTo("body");
 });
 
