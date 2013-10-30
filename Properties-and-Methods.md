@@ -145,7 +145,7 @@ Internally it passes that value to `getViews`.  It then iterates over the Views 
 
 Unlike the traditional Backbone View where you must provide your own custom render method, **LayoutManager** provides this for you.  You can configure the rendering process by providing a custom `render` method.  This is explained in the [[Configuration]] documentation.
 
-The return value of a `render` call is a deferred.  You can get at the original View, by accessing the `view` property on that deferred object.  The context of all resolved functions is the View itself.
+The return value of a `render` call is the view itself. If you need to wait until rendering has completed, bind an event handler to the `afterRender` event. The context of all resolved functions is the View itself.
 
 ``` javascript
 // Wait until myLayout has finished rendering internally before
@@ -157,11 +157,20 @@ myLayout.render().done(function() {
 // Render and then append to the page, if render is async 
 // (fetching templates/async rendering) it will append into 
 // the page first.
+
+// Synchronous Rendering (no template fetch or async render)
 myLayout.render();
 myLayout.$el.appendTo("body");
 
 // Do the above in one line.
-myLayout.render().view.$el.appendTo("body");
+myLayout.render().$el.appendTo("body");
+
+// Or, when you need to use asynchronous rendering:
+myLayout.render().once('afterRender', function() {
+  myLayout.$el.appendTo("body");
+});
+
+
 ```
 
 #### <a name="setView">`setView([name], view, [insert])`</a> ####
