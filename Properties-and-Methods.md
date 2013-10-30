@@ -150,29 +150,25 @@ The return value of a `render` call is the view itself. If you need to wait unti
 ``` javascript
 // Wait until myLayout has finished rendering internally before
 // attaching to the page.
-myLayout.render().done(function() {
+myLayout.render().promise().done(function() {
   this.$el.appendTo("body");
 });
+
+// Or:
+myLayout.render().once('afterRender', function() { 
+  myLayout.$el.appendTo("body");
+});
+
 
 // Render and then append to the page, if render is async 
 // (fetching templates/async rendering) it will append into 
 // the page first.
 
-// Synchronous Rendering (no template fetch or async render)
 myLayout.render();
 myLayout.$el.appendTo("body");
 
 // Do the above in one line.
 myLayout.render().$el.appendTo("body");
-
-// If your render is asynchronous, you might want to wait until rendering
-// has completed before appending into the page. If so,
-// listen to the 'afterRender' event.
-// Alternatively, you can get a promise via myLayout.render().promise()
-myLayout.render().once('afterRender', function() { 
-  myLayout.$el.appendTo("body");
-});
-
 
 ```
 
