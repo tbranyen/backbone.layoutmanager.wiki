@@ -45,7 +45,8 @@ Backbone.Layout.extend({
 });
 // Or...
 myLayout.setView("", new ContentView());
-// Or... (in the case of the empty selector, setView and insertView are identical)
+// Or... (in the case of the empty selector, 
+// setView and insertView are identical)
 myLayout.insertView("", new ContentView());
 ```
 
