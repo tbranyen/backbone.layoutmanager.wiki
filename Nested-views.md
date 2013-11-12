@@ -32,6 +32,23 @@ you can use the `setView` method:
 myLayout.setView("header", new HeaderView());
 ```
 
+### Appending directly to parent ###
+
+Using the empty selector `""` will insert a view directly into a parent using
+`appendChild`.
+
+``` javascript
+Backbone.Layout.extend({
+  views: {
+    "": new ContentView()
+  }
+});
+// Or...
+myLayout.setView("", new ContentView());
+// Or... (in the case of the empty selector, setView and insertView are identical)
+myLayout.insertView("", new ContentView());
+```
+
 ## Inserting ##
 
 Inserting a single View is useful for rendering collections and injecting one
