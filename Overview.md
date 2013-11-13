@@ -31,7 +31,7 @@ control of your nested Views with a concise API.
 
 ## How to write LayoutManager ##
 
-*This is an artifical narrative, I don't know who you are or what your skill
+*This is an artificial narrative, I don't know who you are or what your skill
 level is, so this is written assuming you're completely green to Backbone
 development.*
 
