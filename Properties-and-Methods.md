@@ -180,7 +180,7 @@ chaining off of `setViews` to render all newly added items.  Any chained
 re-rendered).
 
 ``` javascript
-// Attach two different Views in differnet regions and then render them.
+// Attach two different Views in different regions and then render them.
 myLayout.setViews({
   "#some_region": new SomeRegion(),
   "#other_region": nwe OtherRegion()
