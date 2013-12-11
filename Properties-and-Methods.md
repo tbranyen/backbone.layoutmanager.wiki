@@ -12,7 +12,7 @@ Backbone.View.configure({ el: false });
 
 Use these methods on an instance of Backbone.Layout or managed Backbone.View.
 
-__Quick access:__ [`constructor`](#constructor) [`getAllOptions`](#getAllOptions) [`getView`](#getView) [`getViews`](#getViews) [`insertView`](#insertView) [`insertViews`](#insertViews) [`remove`](#remove) [`removeView`](#removeView) [`render`](#render) [`setView`](#setView) [`setViews`](#setViews)
+__Quick access:__ [`constructor`](#constructor) [`getAllOptions`](#getAllOptions) [`getView`](#getView) [`getViews`](#getViews) [`insertView`](#insertView) [`insertViews`](#insertViews) [`remove`](#remove) [`removeView`](#removeView) [`render`](#render) [`renderViews`](#renderViews) [`setView`](#setView) [`setViews`](#setViews)
 
 #### <a name="constructor">`constructor([options])`</a> ####
 
@@ -170,6 +170,23 @@ myLayout.$el.appendTo("body");
 // Do the above in one line.
 myLayout.render().$el.appendTo("body");
 
+```
+
+#### <a name="renderViews">`renderViews()`</a> ####
+
+This method will render all child views, but not itself.  It is useful for
+chaining off of `setViews` to render all newly added items.  Any chained
+`promise()` calls will work as expected (once all child views have
+re-rendered).
+
+``` javascript
+// Attach two different Views in differnet regions and then render them.
+myLayout.setViews({
+  "#some_region": new SomeRegion(),
+  "#other_region": nwe OtherRegion()
+}).renderViews().promise().done(function() {
+  console.log("All views finished rendering.");
+});
 ```
 
 #### <a name="setView">`setView([name], view, [insert])`</a> ####
