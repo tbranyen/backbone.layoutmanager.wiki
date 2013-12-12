@@ -183,7 +183,7 @@ re-rendered).
 // Attach two different Views in different regions and then render them.
 myLayout.setViews({
   "#some_region": new SomeRegion(),
-  "#other_region": nwe OtherRegion()
+  "#other_region": new OtherRegion()
 }).renderViews().promise().done(function() {
   console.log("All views finished rendering.");
 });
