@@ -53,12 +53,14 @@ require.config({
     layoutmanager: "/path/to/backbone.layoutmanager"
   },
 
-  // Help RequireJS load Backbone.
+  // Help RequireJS load Backbone and Underscore.
   shim: {
     backbone: {
       deps: ["jquery", "underscore"],
       exports: "Backbone"
-    }
+    },
+
+    underscore: { exports: "_" }
   }
 });
 ```
