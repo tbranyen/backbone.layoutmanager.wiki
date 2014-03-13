@@ -12,11 +12,15 @@ Backbone.View.configure({ el: false });
 
 Use these methods on an instance of Backbone.Layout or managed Backbone.View.
 
-__Quick access:__ [`afterRender`](#afterRender) [`constructor`](#constructor) [`getAllOptions`](#getAllOptions) [`getView`](#getView) [`getViews`](#getViews) [`insertView`](#insertView) [`insertViews`](#insertViews) [`remove`](#remove) [`removeView`](#removeView) [`render`](#render) [`renderViews`](#renderViews) [`setView`](#setView) [`setViews`](#setViews)
+__Quick access:__ [`afterRender`](#afterRender) [`cleanup`](#cleanup) [`constructor`](#constructor) [`getAllOptions`](#getAllOptions) [`getView`](#getView) [`getViews`](#getViews) [`insertView`](#insertView) [`insertViews`](#insertViews) [`remove`](#remove) [`removeView`](#removeView) [`render`](#render) [`renderViews`](#renderViews) [`setView`](#setView) [`setViews`](#setViews)
 
 #### <a name="afterRender">`afterRender()`</a> ####
 
 If this method is defined, it will be invoked with the layout as its context after every `render` operation and **before** the `afterRender` event is triggered.
+
+#### <a name="cleanup">`cleanup()`</a> ####
+
+If this method is defined, it will be invoked with the layout as its context whenever the layout undergoes a `remove` operation.
 
 #### <a name="constructor">`constructor([options])`</a> ####
 
