@@ -231,7 +231,7 @@ Backbone.Layout.extend({
 
   beforeRender: function() {
     this.collection.each(function(model) {
-      this.addView({ model: model }, false);
+      this.addView(model, false);
     }, this);
   },
 
