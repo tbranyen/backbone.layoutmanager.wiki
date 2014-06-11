@@ -54,7 +54,7 @@ var view = new Backbone.View({ template: "#view" });
 
 #### Methods ####
 
-When you create a new instance you can access a number of [[Methods]].
+When you create a new instance you can access a number of [[Properties and Methods]].
 
 Example of usage:
 
