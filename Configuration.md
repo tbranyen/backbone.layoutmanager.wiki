@@ -92,7 +92,7 @@ It is not recommended __nor supported__ to use multiple top level elements.  Thi
 <ul></ul>
 ```
 
-You will receive a `console.warn` message along with a stack trace in your developer tools console.  There are many inconsistencies and problems related to multiple top level elements and Backbone.  If you know the risks and understand the pitfalls you can suppress this warning with `Backbone.configure({ suppressWarnings: true });`.
+You will receive a `console.warn` message along with a stack trace in your developer tools console.  There are many inconsistencies and problems related to multiple top level elements and Backbone.  If you know the risks and understand the pitfalls you can suppress this warning with `Backbone.Layout.configure({ suppressWarnings: true });`.
 
 #### `suppressWarnings` ####
 
