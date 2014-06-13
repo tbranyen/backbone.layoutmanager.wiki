@@ -93,7 +93,7 @@ Backbone.View.extend({
 
 Once you've created a nested View relationship, it may be desirable to get
 access to the View object.  There are many ways of doing this, which you can
-see in the [[Methods]] documentation.
+see in the [[Properties and Methods]] documentation.
 
 
 ``` javascript
