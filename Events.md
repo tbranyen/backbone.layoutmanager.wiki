@@ -23,18 +23,6 @@ myLayout.on("afterRender", function(view) {
   // Do something to view, after rendered.
 });
 ```
-#### `empty` ####
-
-If you have a layout with sub-views you might want to be informed when the last view in a selector is removed. 
-In that case the `empty` event is triggered. This allows your layout to hide unnecessary parts of the layout. 
-
-``` javascript
-myLayout.on("empty", function(selector) {
-  if (selector == "#rightpanel") {
-    $("#rightcontainer").hide();
-  }
-});
-```
 
 ### Cleanup ###
 
