@@ -24,6 +24,16 @@ myLayout.on("afterRender", function(view) {
 });
 ```
 
+#### `empty` ####
+
+This event is called on a View when all of its nested child Views have been removed.
+
+``` javascript
+myLayout.on("empty", function(view) {
+  // Do something to view, after all nested Views are removed.
+});
+```
+
 ### Cleanup ###
 
 Assuming you have an event-driven application designed, you'll need to ensure those events are properly cleaned up.  As of Backbone 0.9.9 any events bound with `listenTo` will be automatically cleaned up after calling `stopListening`.  **LayoutManager** will automatically perform this task for you at the appropriate time.  It will also continue to clean up events bound with `on` on the `model` and `collection` properties.
