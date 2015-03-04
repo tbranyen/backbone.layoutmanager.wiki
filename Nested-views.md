@@ -5,7 +5,7 @@ the only difference is semantics.*
 
 ## Setting ##
 
-The following method simply add the View's into the virtual hierarchy.  This
+The following method simply adds views into the virtual hierarchy.  This
 means that will not be visible until you render, which you need to do yourself.
 
 ### Using views object ###
