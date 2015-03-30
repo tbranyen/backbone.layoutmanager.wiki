@@ -1,5 +1,6 @@
 This is a significant update compared to 0.8.  Lots of changes have been made to ensure a stable and consistent API.  High level changes are AMD support, batch rendering, and API reshaping.
 
+* All properties passed to the View constructor are now copied to the View, this may be harmful if you were directly passing a model or collection instead of `{ model: myModel }`.
 * `view.render()` now returns the View, change to `render().promise()` to get a promise.
 * Rename `fetch` and `render` overrides to `fetchTemplate` and `renderTemplate` respectively.
 * Remove RequireJS shim.
