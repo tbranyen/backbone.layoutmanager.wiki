@@ -263,6 +263,26 @@ that you can access to continue chaining.
 myLayout.render().view.$el.appendTo("body");
 ```
 
+### Cancelling a render from beforeRender ###
+
+If you wish to prevent a render from happening, you can cancel the render
+by returning `false` or a rejected Promise from within the `beforeRender`
+method.
+
+Example:
+
+``` javascript
+var CancelledView = Backbone.Layout.extend({
+  beforeRender: function() {
+    return false;
+  },
+
+  afterRender: function() {
+    window.alert("This will never alert!");
+  }
+});
+```
+
 ### Keeping an inserted View ###
 
 Whenever you insert a View and render it, if it has already rendered it will
