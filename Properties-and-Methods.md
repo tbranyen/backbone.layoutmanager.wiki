@@ -12,7 +12,7 @@ Backbone.View.configure({ el: false });
 
 Use these methods on an instance of Backbone.Layout or managed Backbone.View.
 
-__Quick access:__ [`afterRender`](#afterRender) [`cleanup`](#cleanup) [`constructor`](#constructor) [`getView`](#getView) [`getViews`](#getViews) [`insertView`](#insertView) [`insertViews`](#insertViews) [`remove`](#remove) [`removeView`](#removeView) [`render`](#render) [`renderViews`](#renderViews) [`setView`](#setView) [`setViews`](#setViews) [`then`](#then)
+__Quick access:__ [`afterRender`](#afterRender) [`cleanup`](#cleanup) [`constructor`](#constructor) [`getView`](#getView) [`getViews`](#getViews) [`insertView`](#insertView) [`insertViews`](#insertViews) [`remove`](#remove) [`removeView`](#removeView) [`render`](#render) [`renderViews`](#renderViews) [`setView`](#setView) [`setViews`](#setViews) [`then`](#then) [`useRAF`](#useRAF)
 
 #### <a name="afterRender">`afterRender()`</a> ####
 
@@ -252,6 +252,10 @@ myLayout.render().then(function() {
 
 });
 ```
+
+#### <a name="useRAF">`useRAF = true|false`</a> ####
+
+By default this is true, because it offers better performance when rendering.  You can set this property to `false` to enable synchronous rendering.
 
 ### Class ###
 
