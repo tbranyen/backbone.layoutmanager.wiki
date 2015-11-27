@@ -29,7 +29,7 @@ Accepts an optional options object to be passed to `setupView` and the Backbone.
 This method contains the logic that allows Backbone.Layout to be automatically managed by **LayoutManager**.  When you initialize a new Layout, the constructor will call `setupView` to manage and then call the default Backbone.View constructor.
 
 ``` javascript
-// Create a new Backbone.Layout, this calls the constructor automatically.s
+// Create a new Backbone.Layout, this calls the constructor automatically.
 var myLayout = new Backbone.Layout();
 
 // Optionally with options.
