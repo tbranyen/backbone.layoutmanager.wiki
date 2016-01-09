@@ -36,3 +36,7 @@ Depends on Underscore, Backbone, and jQuery. You can swap out the dependencies w
 
 * [[Guide]]
 * [[Running unit tests]]
+
+## Backbone Training Courses
+
+[Backbone.JS Training in Chennai](http://javascripttrainingcourses.com/JS/BackboneJS-Training)
