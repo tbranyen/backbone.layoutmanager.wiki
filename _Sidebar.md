@@ -1,7 +1,6 @@
 **Getting started**
 
 * [[Installation]]
-* [[Tutorials, Screencasts, & Examples]]
 
 **Usage**
 
