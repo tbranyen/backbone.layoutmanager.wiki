@@ -1,3 +1,7 @@
+# No longer maintained 7/31/18
+
+If you have an existing application that has an issue with LayoutManager, or wish to champion ownership, please contact [@tbranyen](https://github.com/tbranyen).
+
 **LayoutManager** provides a logical foundation for assembling layouts and views within Backbone. Designed to be adaptive and configurable for painless integration. Well tested, with full code coverage, in both the browser and Node.js environments.
 
 Depends on Underscore, Backbone, and jQuery. You can swap out the dependencies with a custom configuration.
